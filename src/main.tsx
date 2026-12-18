@@ -5,7 +5,7 @@ function DriveDownload() {
   return (
     <a
       className="btn shrink-0"
-      href="https://drive.google.com/drive/folders/126pnWL_5zolFXW2hSPVfiwclFaArt1fk?usp=sharing"
+      href="https://drive.google.com/file/d/1rfY20zJgN1K7eCN-7dL8WziCKOwxSUdS/view?usp=sharing"
       target="_blank"
       rel="noopener noreferrer"
     >

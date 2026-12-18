@@ -14,7 +14,7 @@ try {
     await drive.waitFor();
     if (
       (await drive.getAttribute("href")) !==
-      "https://drive.google.com/drive/folders/126pnWL_5zolFXW2hSPVfiwclFaArt1fk?usp=sharing"
+      "https://drive.google.com/file/d/1rfY20zJgN1K7eCN-7dL8WziCKOwxSUdS/view?usp=sharing"
     )
       throw Error("URL de Drive incorrecta");
     await p.goto(server.resolvedUrls.local[0] + "#Descargas");
