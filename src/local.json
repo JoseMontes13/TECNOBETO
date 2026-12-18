@@ -1,0 +1,35 @@
+[
+  {
+    "id": "byte",
+    "kind": "Producto",
+    "data": {
+      "nombre": "ByteTranslate",
+      "descripcion": "Traductor de escritorio con OCR, traducción en tiempo real y asistente de escritura inteligente.",
+      "funciones": "OCR, Traducción en vivo, Escritura inteligente"
+    }
+  },
+  { "id": "empresa", "kind": "Empresa", "data": {} },
+  {
+    "id": "ocr",
+    "kind": "Blog",
+    "data": {
+      "nombre": "Cómo traducir texto de una imagen con OCR",
+      "categoria": "Tutoriales",
+      "descripcion": "De la captura al texto editable en tres pasos.",
+      "texto": "1. Recorta la captura para dejar una sola columna de texto. Si hay dos idiomas, separa las regiones.\n\n2. Selecciona el idioma original en la herramienta OCR y revisa el resultado antes de traducir. Compara las cifras y las letras acentuadas con la imagen.\n\n3. Traduce por párrafos para conservar el contexto. Si es una interfaz, comprueba que las etiquetas quepan en sus botones.",
+      "destacado": "sí"
+    }
+  },
+  {
+    "id": "portal",
+    "kind": "Proyecto",
+    "data": {
+      "nombre": "Portal TECNOBETO",
+      "imagen": "/tb.svg",
+      "categoria": "Páginas web",
+      "descripcion": "Catálogo de aplicaciones, servicios digitales y centro de descargas de TECNOBETO.",
+      "tecnologias": "React, TypeScript, Vite y Tailwind CSS",
+      "estado": "En desarrollo"
+    }
+  }
+]
