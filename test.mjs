@@ -10,6 +10,17 @@ try {
     p.setDefaultTimeout(3500);
     p.on("pageerror", console.error);
     await p.goto(server.resolvedUrls.local[0]);
+    const drive = p.getByRole("link", { name: "Descargar en Drive" });
+    await drive.waitFor();
+    if (
+      (await drive.getAttribute("href")) !==
+      "https://drive.google.com/drive/folders/126pnWL_5zolFXW2hSPVfiwclFaArt1fk?usp=sharing"
+    )
+      throw Error("URL de Drive incorrecta");
+    await p.goto(server.resolvedUrls.local[0] + "#Descargas");
+    await p.getByRole("heading", { name: "Descargas" }).waitFor();
+    await drive.waitFor();
+    await p.locator(".brand").click();
     await p.getByText("Explorar aplicaciones").click();
     await p.getByText("Ver aplicación").click();
     await p.getByText("Consultar disponibilidad PRO").click();

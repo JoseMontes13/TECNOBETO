@@ -1,4 +1,18 @@
 import { useEffect, useState } from "react";
+import { Download } from "lucide-react";
+
+function DriveDownload() {
+  return (
+    <a
+      className="btn shrink-0"
+      href="https://drive.google.com/drive/folders/126pnWL_5zolFXW2hSPVfiwclFaArt1fk?usp=sharing"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Download size={18} /> Descargar en Drive
+    </a>
+  );
+}
 import { createRoot } from "react-dom/client";
 import { motion } from "framer-motion";
 import {
@@ -161,9 +175,9 @@ function App() {
                 <a className="btn" href={d.demo}>
                   Descargar DEMO
                 </a>
-              ) : (
+              ) : x.id !== "byte" ? (
                 <p>DEMO pendiente de publicación</p>
-              )}
+              ) : null}
               {d.priceId && d.precio ? (
                 <button className="btn" onClick={() => redirect("buy", x)}>
                   Comprar PRO · {d.precio}
@@ -215,17 +229,21 @@ function App() {
               {safe(d.github) && <a href={d.github}>GitHub</a>}
             </p>
           )}
-          {x.kind === "Descarga" && (
-            <>
-              <p>{[d.version, d.tamaño, d.fecha, d.sistema].join(" · ")}</p>
-              {d.producto ? (
-                <button onClick={() => redirect("download", x)}>
-                  Descargar PRO
-                </button>
-              ) : (
-                safe(d.url) && <a href={d.url}>Descargar</a>
-              )}
-            </>
+          {x.id === "byte-drive" ? (
+            <DriveDownload />
+          ) : (
+            x.kind === "Descarga" && (
+              <>
+                <p>{[d.version, d.tamaño, d.fecha, d.sistema].join(" · ")}</p>
+                {d.producto ? (
+                  <button onClick={() => redirect("download", x)}>
+                    Descargar PRO
+                  </button>
+                ) : (
+                  safe(d.url) && <a href={d.url}>Descargar</a>
+                )}
+              </>
+            )
           )}
           {x.kind === "Venta" && (
             <p>
@@ -239,6 +257,7 @@ function App() {
             </p>
           )}
         </div>
+        {product && x.id === "byte" && <DriveDownload />}
         {!detail && (product || post) && (
           <a className="btn outlineBtn" href={href}>
             {product ? "Ver aplicación" : "Leer artículo"}{" "}
@@ -254,6 +273,17 @@ function App() {
         (filter === "Todos" || x.data.categoria === filter) &&
         match(Object.values(x.data).join(" ")),
     );
+    if (
+      kind === "Descarga" &&
+      filter === "Todos" &&
+      match("ByteTranslate Google Drive")
+    ) {
+      rows.unshift({
+        id: "byte-drive",
+        kind,
+        data: { nombre: "ByteTranslate" },
+      });
+    }
     return (
       <>
         {categories[kind] && (
